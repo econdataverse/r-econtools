@@ -18,6 +18,7 @@ You can install `econtools` from
 [CRAN](https://cran.r-project.org/package=econtools) via:
 
 ``` r
+
 install.packages("econtools")
 ```
 
@@ -25,8 +26,9 @@ You can install the development version of `econtools` from
 [GitHub](https://github.com/) with:
 
 ``` r
+
 # install.packages("pak")
-pak::pak("tidy-intelligence/econtools")
+pak::pak("econdataverse/r-econtools")
 ```
 
 ## Usage
@@ -34,10 +36,12 @@ pak::pak("tidy-intelligence/econtools")
 This is a basic example which shows you how to solve a common problem:
 
 ``` r
+
 library(econtools)
 ```
 
 ``` r
+
 df <- data.frame(
   id = rep("USA", 5),
   name = c("United States", "United.states", "US", "USA", "United States"),
@@ -60,6 +64,7 @@ alpha-3 code.
 Add most recent population number:
 
 ``` r
+
 add_population_column(df, id_column = "id")
 #>    id          name year gross_domestic_product population
 #> 1 USA United States 2019               2.15e+13  340110988
@@ -72,6 +77,7 @@ add_population_column(df, id_column = "id")
 Add population by year:
 
 ``` r
+
 add_population_column(df, id_column = "id", date_column = "year")
 #>    id          name year gross_domestic_product population
 #> 1 USA United States 2019               2.15e+13  330226227
@@ -84,6 +90,7 @@ add_population_column(df, id_column = "id", date_column = "year")
 Similarly, for poverty ratio:
 
 ``` r
+
 add_poverty_ratio_column(df, id_column = "id", date_column = "year")
 #>    id          name year gross_domestic_product poverty_ratio
 #> 1 USA United States 2019               2.15e+13           1.0
@@ -97,6 +104,7 @@ Create a new column that calculates a value relative to the population,
 for instance GDP per capita:
 
 ``` r
+
 add_population_share_column(
   df,
   id_column = "id",
@@ -114,6 +122,7 @@ add_population_share_column(
 Add income levels via:
 
 ``` r
+
 add_income_level_column(df, id_column = "id")
 #>    id          name year gross_domestic_product income_level_id
 #> 1 USA United States 2019               2.15e+13             HIC
@@ -133,6 +142,7 @@ If you want to use another column and automatically map identifiers to a
 new `entity_id` column using the `econid` package:
 
 ``` r
+
 add_population_column(df, id_column = "name", id_type = "regex")
 #>    id          name year gross_domestic_product entity_id population
 #> 1 USA United States 2019               2.15e+13       USA  340110988
@@ -145,6 +155,7 @@ add_population_column(df, id_column = "name", id_type = "regex")
 If you only want to add ISO-3 codes:
 
 ``` r
+
 add_iso3_codes_column(df, "name")
 #>    id          name year gross_domestic_product iso3_code
 #> 1 USA United States 2019               2.15e+13       USA
@@ -157,6 +168,7 @@ add_iso3_codes_column(df, "name")
 You can also add a column with standardized names:
 
 ``` r
+
 add_short_names_column(df, "name")
 #>    id          name year gross_domestic_product    short_name
 #> 1 USA United States 2019               2.15e+13 United States
@@ -170,6 +182,7 @@ Finally, you can add columns from IMF World Economic Outlook (WEO) data
 such as the GDP in national currency
 
 ``` r
+
 add_gdp_column(df, id_column = "id", date_column = "year", usd = FALSE)
 #>    id          name year gross_domestic_product          gdp
 #> 1 USA United States 2019               2.15e+13 2.153998e+13
@@ -182,6 +195,7 @@ add_gdp_column(df, id_column = "id", date_column = "year", usd = FALSE)
 Or the government expenditure (only available in national currency):
 
 ``` r
+
 add_gov_exp_column(df, id_column = "id", date_column = "year")
 #>    id          name year gross_domestic_product      gov_exp
 #> 1 USA United States 2019               2.15e+13 7.715392e+12
@@ -194,6 +208,7 @@ add_gov_exp_column(df, id_column = "id", date_column = "year")
 And share of government expenditure to GDP:
 
 ``` r
+
 add_gov_exp_share_column(df, id_column = "id", date_column = "year")
 #>    id          name year gross_domestic_product gov_exp_share
 #> 1 USA United States 2019               2.15e+13       0.35819

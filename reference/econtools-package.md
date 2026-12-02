@@ -11,12 +11,11 @@ expenditure shares.
 
 Useful links:
 
-- <https://github.com/tidy-intelligence/r-econtools>
+- <https://github.com/econdataverse/r-econtools>
 
-- <https://tidy-intelligence.github.io/r-econtools/>
+- <https://econdataverse.github.io/r-econtools/>
 
-- Report bugs at
-  <https://github.com/tidy-intelligence/r-econtools/issues>
+- Report bugs at <https://github.com/econdataverse/r-econtools/issues>
 
 ## Author
 
