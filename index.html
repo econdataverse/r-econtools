@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">econtools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,38 +79,38 @@
 <span></span>
 <span><span class="fu"><a href="reference/add_population_column.html">add_population_column</a></span><span class="op">(</span><span class="va">df</span>, id_column <span class="op">=</span> <span class="st">"name"</span>, id_type <span class="op">=</span> <span class="st">"regex"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    id          name year gross_domestic_product entity_id population</span></span>
-<span><span class="co">#&gt; 1 USA United States 2019               2.15e+13       USA  340110988</span></span>
-<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13       USA  340110988</span></span>
-<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13       USA  340110988</span></span>
-<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13       USA  340110988</span></span>
-<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13       USA  340110988</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 USA United States 2019               2.15e+13       USA  341784857</span></span>
+<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13       USA  341784857</span></span>
+<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13       USA  341784857</span></span>
+<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13       USA  341784857</span></span>
+<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13       USA  341784857</span></span></code></pre></div>
 <p>The simplest way to add additional information is using an ISO 3166-1 alpha-3 code.</p>
 <p>Add most recent population number:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/add_population_column.html">add_population_column</a></span><span class="op">(</span><span class="va">df</span>, id_column <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    id          name year gross_domestic_product population</span></span>
-<span><span class="co">#&gt; 1 USA United States 2019               2.15e+13  340110988</span></span>
-<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13  340110988</span></span>
-<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13  340110988</span></span>
-<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13  340110988</span></span>
-<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13  340110988</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 USA United States 2019               2.15e+13  341784857</span></span>
+<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13  341784857</span></span>
+<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13  341784857</span></span>
+<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13  341784857</span></span>
+<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13  341784857</span></span></code></pre></div>
 <p>Add population by year:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/add_population_column.html">add_population_column</a></span><span class="op">(</span><span class="va">df</span>, id_column <span class="op">=</span> <span class="st">"id"</span>, date_column <span class="op">=</span> <span class="st">"year"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    id          name year gross_domestic_product population</span></span>
 <span><span class="co">#&gt; 1 USA United States 2019               2.15e+13  330226227</span></span>
-<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13  331577720</span></span>
-<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13  332099760</span></span>
-<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13  334017321</span></span>
-<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13  336806231</span></span></code></pre></div>
+<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13  331578104</span></span>
+<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13  332100166</span></span>
+<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13  333996304</span></span>
+<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13  336755052</span></span></code></pre></div>
 <p>Similarly, for poverty ratio:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/add_poverty_ratio_column.html">add_poverty_ratio_column</a></span><span class="op">(</span><span class="va">df</span>, id_column <span class="op">=</span> <span class="st">"id"</span>, date_column <span class="op">=</span> <span class="st">"year"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    id          name year gross_domestic_product poverty_ratio</span></span>
 <span><span class="co">#&gt; 1 USA United States 2019               2.15e+13           1.0</span></span>
-<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13           0.5</span></span>
-<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13           0.5</span></span>
-<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13           1.2</span></span>
+<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13           0.4</span></span>
+<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13           0.3</span></span>
+<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13           1.4</span></span>
 <span><span class="co">#&gt; 5 USA United States 2023               2.77e+13           1.2</span></span></code></pre></div>
 <p>Create a new column that calculates a value relative to the population, for instance GDP per capita:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
@@ -122,10 +122,10 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;    id          name year gross_domestic_product population population_share</span></span>
 <span><span class="co">#&gt; 1 USA United States 2019               2.15e+13  330226227         65106.88</span></span>
-<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13  331577720         64539.92</span></span>
-<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13  332099760         71364.10</span></span>
-<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13  334017321         77840.27</span></span>
-<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13  336806231         82243.13</span></span></code></pre></div>
+<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13  331578104         64539.85</span></span>
+<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13  332100166         71364.01</span></span>
+<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13  333996304         77845.17</span></span>
+<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13  336755052         82255.63</span></span></code></pre></div>
 <p>Add income levels via:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/add_income_level_column.html">add_income_level_column</a></span><span class="op">(</span><span class="va">df</span>, id_column <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span>
@@ -145,11 +145,11 @@
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/add_population_column.html">add_population_column</a></span><span class="op">(</span><span class="va">df</span>, id_column <span class="op">=</span> <span class="st">"name"</span>, id_type <span class="op">=</span> <span class="st">"regex"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    id          name year gross_domestic_product entity_id population</span></span>
-<span><span class="co">#&gt; 1 USA United States 2019               2.15e+13       USA  340110988</span></span>
-<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13       USA  340110988</span></span>
-<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13       USA  340110988</span></span>
-<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13       USA  340110988</span></span>
-<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13       USA  340110988</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 USA United States 2019               2.15e+13       USA  341784857</span></span>
+<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13       USA  341784857</span></span>
+<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13       USA  341784857</span></span>
+<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13       USA  341784857</span></span>
+<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13       USA  341784857</span></span></code></pre></div>
 <p>If you only want to add ISO-3 codes:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/add_iso3_codes_column.html">add_iso3_codes_column</a></span><span class="op">(</span><span class="va">df</span>, <span class="st">"name"</span><span class="op">)</span></span>
@@ -173,28 +173,28 @@
 <code class="sourceCode R"><span><span class="fu"><a href="reference/add_gdp_column.html">add_gdp_column</a></span><span class="op">(</span><span class="va">df</span>, id_column <span class="op">=</span> <span class="st">"id"</span>, date_column <span class="op">=</span> <span class="st">"year"</span>, usd <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    id          name year gross_domestic_product          gdp</span></span>
 <span><span class="co">#&gt; 1 USA United States 2019               2.15e+13 2.153998e+13</span></span>
-<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13 2.135412e+13</span></span>
-<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13 2.368118e+13</span></span>
-<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13 2.600690e+13</span></span>
-<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13 2.772072e+13</span></span></code></pre></div>
+<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13 2.137528e+13</span></span>
+<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13 2.374585e+13</span></span>
+<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13 2.605972e+13</span></span>
+<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13 2.782588e+13</span></span></code></pre></div>
 <p>Or the government expenditure (only available in national currency):</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/add_gov_exp_column.html">add_gov_exp_column</a></span><span class="op">(</span><span class="va">df</span>, id_column <span class="op">=</span> <span class="st">"id"</span>, date_column <span class="op">=</span> <span class="st">"year"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    id          name year gross_domestic_product      gov_exp</span></span>
 <span><span class="co">#&gt; 1 USA United States 2019               2.15e+13 7.715392e+12</span></span>
-<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13 9.562061e+12</span></span>
-<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13 1.023444e+13</span></span>
-<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13 9.578022e+12</span></span>
-<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13 1.028794e+13</span></span></code></pre></div>
+<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13 9.562270e+12</span></span>
+<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13 1.026538e+13</span></span>
+<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13 9.594661e+12</span></span>
+<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13 1.042564e+13</span></span></code></pre></div>
 <p>And share of government expenditure to GDP:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/add_gov_exp_share_column.html">add_gov_exp_share_column</a></span><span class="op">(</span><span class="va">df</span>, id_column <span class="op">=</span> <span class="st">"id"</span>, date_column <span class="op">=</span> <span class="st">"year"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    id          name year gross_domestic_product gov_exp_share</span></span>
 <span><span class="co">#&gt; 1 USA United States 2019               2.15e+13       0.35819</span></span>
-<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13       0.44779</span></span>
-<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13       0.43218</span></span>
-<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13       0.36829</span></span>
-<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13       0.37113</span></span></code></pre></div>
+<span><span class="co">#&gt; 2 USA United.states 2020               2.14e+13       0.44735</span></span>
+<span><span class="co">#&gt; 3 USA            US 2021               2.37e+13       0.43230</span></span>
+<span><span class="co">#&gt; 4 USA           USA 2022               2.60e+13       0.36818</span></span>
+<span><span class="co">#&gt; 5 USA United States 2023               2.77e+13       0.37467</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="contributing">Contributing<a class="anchor" aria-label="anchor" href="#contributing"></a>

@@ -11,13 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/econdataverse/r-econtools/blob/main/DESCRIPTION)
 
 Scheuch C (2026). *econtools: Enrich and Analyze Sovereign-Level
-Economic Data*. R package version 0.1.1.9000,
+Economic Data*. R package version 0.1.2,
 <https://github.com/econdataverse/r-econtools>.
 
     @Manual{,
       title = {econtools: Enrich and Analyze Sovereign-Level Economic Data},
       author = {Christoph Scheuch},
       year = {2026},
-      note = {R package version 0.1.1.9000},
+      note = {R package version 0.1.2},
       url = {https://github.com/econdataverse/r-econtools},
     }

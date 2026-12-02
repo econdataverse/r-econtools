@@ -51,11 +51,11 @@ df <- data.frame(
 
 add_population_column(df, id_column = "name", id_type = "regex")
 #>    id          name year gross_domestic_product entity_id population
-#> 1 USA United States 2019               2.15e+13       USA  340110988
-#> 2 USA United.states 2020               2.14e+13       USA  340110988
-#> 3 USA            US 2021               2.37e+13       USA  340110988
-#> 4 USA           USA 2022               2.60e+13       USA  340110988
-#> 5 USA United States 2023               2.77e+13       USA  340110988
+#> 1 USA United States 2019               2.15e+13       USA  341784857
+#> 2 USA United.states 2020               2.14e+13       USA  341784857
+#> 3 USA            US 2021               2.37e+13       USA  341784857
+#> 4 USA           USA 2022               2.60e+13       USA  341784857
+#> 5 USA United States 2023               2.77e+13       USA  341784857
 ```
 
 The simplest way to add additional information is using an ISO 3166-1
@@ -67,11 +67,11 @@ Add most recent population number:
 
 add_population_column(df, id_column = "id")
 #>    id          name year gross_domestic_product population
-#> 1 USA United States 2019               2.15e+13  340110988
-#> 2 USA United.states 2020               2.14e+13  340110988
-#> 3 USA            US 2021               2.37e+13  340110988
-#> 4 USA           USA 2022               2.60e+13  340110988
-#> 5 USA United States 2023               2.77e+13  340110988
+#> 1 USA United States 2019               2.15e+13  341784857
+#> 2 USA United.states 2020               2.14e+13  341784857
+#> 3 USA            US 2021               2.37e+13  341784857
+#> 4 USA           USA 2022               2.60e+13  341784857
+#> 5 USA United States 2023               2.77e+13  341784857
 ```
 
 Add population by year:
@@ -81,10 +81,10 @@ Add population by year:
 add_population_column(df, id_column = "id", date_column = "year")
 #>    id          name year gross_domestic_product population
 #> 1 USA United States 2019               2.15e+13  330226227
-#> 2 USA United.states 2020               2.14e+13  331577720
-#> 3 USA            US 2021               2.37e+13  332099760
-#> 4 USA           USA 2022               2.60e+13  334017321
-#> 5 USA United States 2023               2.77e+13  336806231
+#> 2 USA United.states 2020               2.14e+13  331578104
+#> 3 USA            US 2021               2.37e+13  332100166
+#> 4 USA           USA 2022               2.60e+13  333996304
+#> 5 USA United States 2023               2.77e+13  336755052
 ```
 
 Similarly, for poverty ratio:
@@ -94,9 +94,9 @@ Similarly, for poverty ratio:
 add_poverty_ratio_column(df, id_column = "id", date_column = "year")
 #>    id          name year gross_domestic_product poverty_ratio
 #> 1 USA United States 2019               2.15e+13           1.0
-#> 2 USA United.states 2020               2.14e+13           0.5
-#> 3 USA            US 2021               2.37e+13           0.5
-#> 4 USA           USA 2022               2.60e+13           1.2
+#> 2 USA United.states 2020               2.14e+13           0.4
+#> 3 USA            US 2021               2.37e+13           0.3
+#> 4 USA           USA 2022               2.60e+13           1.4
 #> 5 USA United States 2023               2.77e+13           1.2
 ```
 
@@ -113,10 +113,10 @@ add_population_share_column(
 )
 #>    id          name year gross_domestic_product population population_share
 #> 1 USA United States 2019               2.15e+13  330226227         65106.88
-#> 2 USA United.states 2020               2.14e+13  331577720         64539.92
-#> 3 USA            US 2021               2.37e+13  332099760         71364.10
-#> 4 USA           USA 2022               2.60e+13  334017321         77840.27
-#> 5 USA United States 2023               2.77e+13  336806231         82243.13
+#> 2 USA United.states 2020               2.14e+13  331578104         64539.85
+#> 3 USA            US 2021               2.37e+13  332100166         71364.01
+#> 4 USA           USA 2022               2.60e+13  333996304         77845.17
+#> 5 USA United States 2023               2.77e+13  336755052         82255.63
 ```
 
 Add income levels via:
@@ -145,11 +145,11 @@ new `entity_id` column using the `econid` package:
 
 add_population_column(df, id_column = "name", id_type = "regex")
 #>    id          name year gross_domestic_product entity_id population
-#> 1 USA United States 2019               2.15e+13       USA  340110988
-#> 2 USA United.states 2020               2.14e+13       USA  340110988
-#> 3 USA            US 2021               2.37e+13       USA  340110988
-#> 4 USA           USA 2022               2.60e+13       USA  340110988
-#> 5 USA United States 2023               2.77e+13       USA  340110988
+#> 1 USA United States 2019               2.15e+13       USA  341784857
+#> 2 USA United.states 2020               2.14e+13       USA  341784857
+#> 3 USA            US 2021               2.37e+13       USA  341784857
+#> 4 USA           USA 2022               2.60e+13       USA  341784857
+#> 5 USA United States 2023               2.77e+13       USA  341784857
 ```
 
 If you only want to add ISO-3 codes:
@@ -186,10 +186,10 @@ such as the GDP in national currency
 add_gdp_column(df, id_column = "id", date_column = "year", usd = FALSE)
 #>    id          name year gross_domestic_product          gdp
 #> 1 USA United States 2019               2.15e+13 2.153998e+13
-#> 2 USA United.states 2020               2.14e+13 2.135412e+13
-#> 3 USA            US 2021               2.37e+13 2.368118e+13
-#> 4 USA           USA 2022               2.60e+13 2.600690e+13
-#> 5 USA United States 2023               2.77e+13 2.772072e+13
+#> 2 USA United.states 2020               2.14e+13 2.137528e+13
+#> 3 USA            US 2021               2.37e+13 2.374585e+13
+#> 4 USA           USA 2022               2.60e+13 2.605972e+13
+#> 5 USA United States 2023               2.77e+13 2.782588e+13
 ```
 
 Or the government expenditure (only available in national currency):
@@ -199,10 +199,10 @@ Or the government expenditure (only available in national currency):
 add_gov_exp_column(df, id_column = "id", date_column = "year")
 #>    id          name year gross_domestic_product      gov_exp
 #> 1 USA United States 2019               2.15e+13 7.715392e+12
-#> 2 USA United.states 2020               2.14e+13 9.562061e+12
-#> 3 USA            US 2021               2.37e+13 1.023444e+13
-#> 4 USA           USA 2022               2.60e+13 9.578022e+12
-#> 5 USA United States 2023               2.77e+13 1.028794e+13
+#> 2 USA United.states 2020               2.14e+13 9.562270e+12
+#> 3 USA            US 2021               2.37e+13 1.026538e+13
+#> 4 USA           USA 2022               2.60e+13 9.594661e+12
+#> 5 USA United States 2023               2.77e+13 1.042564e+13
 ```
 
 And share of government expenditure to GDP:
@@ -212,10 +212,10 @@ And share of government expenditure to GDP:
 add_gov_exp_share_column(df, id_column = "id", date_column = "year")
 #>    id          name year gross_domestic_product gov_exp_share
 #> 1 USA United States 2019               2.15e+13       0.35819
-#> 2 USA United.states 2020               2.14e+13       0.44779
-#> 3 USA            US 2021               2.37e+13       0.43218
-#> 4 USA           USA 2022               2.60e+13       0.36829
-#> 5 USA United States 2023               2.77e+13       0.37113
+#> 2 USA United.states 2020               2.14e+13       0.44735
+#> 3 USA            US 2021               2.37e+13       0.43230
+#> 4 USA           USA 2022               2.60e+13       0.36818
+#> 5 USA United States 2023               2.77e+13       0.37467
 ```
 
 ## Contributing
