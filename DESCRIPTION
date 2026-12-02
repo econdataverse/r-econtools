@@ -14,7 +14,6 @@ Description: Provides a consistent set of functions for enriching and analyzing
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Depends: 
     R (>= 4.1)
 Imports:
@@ -30,3 +29,4 @@ Suggests:
 Config/testthat/edition: 3
 URL: https://github.com/econdataverse/r-econtools, https://econdataverse.github.io/r-econtools/
 BugReports: https://github.com/econdataverse/r-econtools/issues
+Config/roxygen2/version: 8.1.0
