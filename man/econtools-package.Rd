@@ -11,9 +11,9 @@ Provides a consistent set of functions for enriching and analyzing sovereign-lev
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/tidy-intelligence/r-econtools}
-  \item \url{https://tidy-intelligence.github.io/r-econtools/}
-  \item Report bugs at \url{https://github.com/tidy-intelligence/r-econtools/issues}
+  \item \url{https://github.com/econdataverse/r-econtools}
+  \item \url{https://econdataverse.github.io/r-econtools/}
+  \item Report bugs at \url{https://github.com/econdataverse/r-econtools/issues}
 }
 
 }

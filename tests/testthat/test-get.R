@@ -223,3 +223,62 @@ test_that(
     )
   }
 )
+
+test_that("safe_weo_get returns empty data when weo_get returns NULL", {
+  with_mocked_bindings(
+    weo_get = function(...) NULL,
+    {
+      expect_message(out <- safe_weo_get("USA", "NGDPD"), "unavailable")
+      expect_equal(nrow(out), 0)
+      expect_true(all(
+        c("entity_id", "series_id", "year", "value") %in% names(out)
+      ))
+    }
+  )
+})
+
+test_that("safe_weo_get warns and returns empty data when weo_get errors", {
+  with_mocked_bindings(
+    weo_get = function(...) stop("HTTP status: 404"),
+    {
+      expect_warning(
+        expect_message(out <- safe_weo_get("USA", "NGDPD"), "unavailable"),
+        "Failed to retrieve IMF WEO data"
+      )
+      expect_equal(nrow(out), 0)
+    }
+  )
+})
+
+test_that("get_* WEO helpers return zero rows when WEO data is unavailable", {
+  with_mocked_bindings(
+    weo_get = function(...) NULL,
+    {
+      suppressMessages({
+        expect_equal(nrow(get_gdp("USA", most_recent_only = TRUE)), 0)
+        expect_equal(nrow(get_gov_exp("USA", most_recent_only = FALSE)), 0)
+        expect_equal(
+          nrow(get_gov_exp_share("USA", most_recent_only = TRUE)),
+          0
+        )
+      })
+    }
+  )
+})
+
+test_that("add_gdp_column adds NA column when WEO data is unavailable", {
+  df <- data.frame(country = c("USA", "DEU"), year = c(2019, 2020))
+  with_mocked_bindings(
+    weo_get = function(...) NULL,
+    {
+      out <- suppressMessages(add_gdp_column(df, id_column = "country"))
+      expect_equal(nrow(out), 2)
+      expect_true(all(is.na(out$gdp)))
+
+      out <- suppressMessages(
+        add_gdp_column(df, id_column = "country", date_column = "year")
+      )
+      expect_true(all(is.na(out$gdp)))
+    }
+  )
+})

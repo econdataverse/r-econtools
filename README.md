@@ -10,10 +10,10 @@ status](https://www.r-pkg.org/badges/version/econtools)](https://cran.r-project.
 [![CRAN
 downloads](https://cranlogs.r-pkg.org/badges/econtools)](https://cran.r-project.org/package=econtools)
 ![R CMD
-Check](https://github.com/tidy-intelligence/econtools/actions/workflows/R-CMD-check.yaml/badge.svg)
-![Lint](https://github.com/tidy-intelligence/econtools/actions/workflows/lint.yaml/badge.svg)
+Check](https://github.com/econdataverse/r-econtools/actions/workflows/R-CMD-check.yaml/badge.svg)
+![Lint](https://github.com/econdataverse/r-econtools/actions/workflows/lint.yaml/badge.svg)
 [![Codecov test
-coverage](https://codecov.io/gh/tidy-intelligence/econtools/graph/badge.svg)](https://app.codecov.io/gh/tidy-intelligence/econtools)
+coverage](https://codecov.io/gh/econdataverse/r-econtools/graph/badge.svg)](https://app.codecov.io/gh/econdataverse/r-econtools)
 <!-- badges: end -->
 
 Provides a consistent set of functions for enriching and analyzing
@@ -42,7 +42,7 @@ You can install the development version of `econtools` from
 
 ``` r
 # install.packages("pak")
-pak::pak("tidy-intelligence/econtools")
+pak::pak("econdataverse/r-econtools")
 ```
 
 ## Usage

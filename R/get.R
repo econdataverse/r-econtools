@@ -46,13 +46,37 @@ get_income_levels <- function(entities) {
 #' @keywords internal
 #' @noRd
 safe_weo_get <- function(entities, series, ...) {
-  weo_get(
-    entities,
-    series,
-    year = 2025,
-    release = "Spring",
-    ...
+  result <- tryCatch(
+    weo_get(entities, series, ...),
+    error = function(e) {
+      cli::cli_warn(
+        c(
+          "!" = "Failed to retrieve IMF WEO data.",
+          "i" = conditionMessage(e)
+        )
+      )
+      NULL
+    }
   )
+
+  if (is.null(result) || !is.data.frame(result)) {
+    cli::cli_inform(
+      c(
+        "!" = paste0(
+          "IMF WEO data for series {.val {series}} is currently unavailable. ",
+          "Returning {.code NA} values."
+        )
+      )
+    )
+    result <- data.frame(
+      entity_id = character(),
+      series_id = character(),
+      year = integer(),
+      value = numeric()
+    )
+  }
+
+  result
 }
 
 #' @keywords internal
