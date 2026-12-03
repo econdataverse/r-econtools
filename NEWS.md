@@ -1,3 +1,5 @@
+# econtools (development version)
+
 # econtools 0.1.2
 
 * `safe_weo_get()` now uses the most recent WEO release again (requires `imfweo` >= 0.2.0) and fails gracefully with an informative message and `NA` values when IMF WEO data is unavailable, instead of erroring (#13).
