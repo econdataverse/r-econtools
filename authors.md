@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/econdataverse/r-econtools/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/econdataverse/r-econtools/blob/v0.1.2/DESCRIPTION)
 
 Scheuch C (2026). *econtools: Enrich and Analyze Sovereign-Level
 Economic Data*. R package version 0.1.2,
